@@ -73,10 +73,23 @@ None of this changes the underlying `Points` value of any risk factor; only the 
 | Filter panel | Multi-dimensional filter tags for enabled state, creation date bucket, App Type, ownership, publisher verification, App Registration, assignment, owners, risk, permissions, consent type, and credentials |
 | Column sort | Click any sortable column header to sort ascending; click again to reverse |
 | Export CSV | Downloads the currently visible (filtered) rows as a `.csv` file, UTF-8 with BOM for correct Excel rendering |
+| Copy for AI | Copies the report as text with an instruction for an AI assistant; see [Copy for AI](#copy-for-ai) |
 | Dark / light mode | Toggle persisted to `localStorage`; a GitHub repo link icon sits next to the toggle in the header |
 | Portal deep links | Application name links directly to the Entra portal entry for that app |
 | Detail modals | Clickable badges throughout the report open a detail panel with full information; see [Interactive badges](#interactive-badges) |
 | Risk score visual scale | The Risk Analysis modal shows a segmented threshold bar (Low/Medium/High/Critical) with a marker at the app's actual score; disabled apps show a muted grey score banner and gauge plus a status banner instead of full color, since the score reflects inherent (not currently exploitable) risk |
+
+## Copy for AI
+
+**Copy for AI** copies the report as text, ready to paste into an AI assistant. The text has an instruction (write a prioritised remediation plan), an explanation of the report and its limits, and the data. The report itself sends nothing anywhere.
+
+| Option | Data |
+|---|---|
+| Summary (default) | The whole report as numbers and types of findings. No names, no tenant ID |
+| With details | The rows that match the current filters, with names of applications and their permissions |
+
+- Use an AI service that your organization has approved, especially for **With details**.
+- The instruction tells the AI to start from the recommendations of the report and to mark its own ideas as "AI suggestion". Answers can still be wrong, so check them before you change anything.
 
 ## Demo
 
